@@ -14,9 +14,19 @@ Calistirma (genelde Claude Code otomatik baslatir):
     python server.py
 """
 
+import os
+
 from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("minimagaza")
+# Transport, ortam degiskeniyle secilir:
+#   stdio            -> Claude Code / yerel kullanim (varsayilan)
+#   streamable-http  -> claude.ai gibi uzak (remote) connector'lar icin HTTP
+#   sse              -> eski SSE tabanli istemciler icin
+MCP_TRANSPORT = os.environ.get("MCP_TRANSPORT", "stdio").strip().lower()
+MCP_HOST = os.environ.get("MCP_HOST", "127.0.0.1")
+MCP_PORT = int(os.environ.get("MCP_PORT", "8765"))
+
+mcp = FastMCP("minimagaza", host=MCP_HOST, port=MCP_PORT)
 
 
 # ---------------------------------------------------------------------------
@@ -155,5 +165,11 @@ def urunleri_listele() -> dict:
 
 
 if __name__ == "__main__":
-    # Varsayilan olarak stdio transport ile calisir; Claude Code bu sekilde baglanir.
-    mcp.run()
+    # MCP_TRANSPORT'a gore calisir. streamable-http modunda MCP ucu
+    # http://MCP_HOST:MCP_PORT/mcp adresinde acilir (claude.ai bu adrese baglanir).
+    if MCP_TRANSPORT in ("streamable-http", "http"):
+        mcp.run(transport="streamable-http")
+    elif MCP_TRANSPORT == "sse":
+        mcp.run(transport="sse")
+    else:
+        mcp.run()
