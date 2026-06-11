@@ -17,6 +17,7 @@ Calistirma (genelde Claude Code otomatik baslatir):
 import os
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 # Transport, ortam degiskeniyle secilir:
 #   stdio            -> Claude Code / yerel kullanim (varsayilan)
@@ -26,7 +27,13 @@ MCP_TRANSPORT = os.environ.get("MCP_TRANSPORT", "stdio").strip().lower()
 MCP_HOST = os.environ.get("MCP_HOST", "127.0.0.1")
 MCP_PORT = int(os.environ.get("MCP_PORT", "8765"))
 
-mcp = FastMCP("minimagaza", host=MCP_HOST, port=MCP_PORT)
+# Uzak (remote) HTTP modunda istek bir ters proxy (Caddy) arkasindan gelir; Host
+# basligi public alan adi olur (orn. mcp.saregent.com), localhost degil. SDK'nin
+# varsayilan DNS-rebinding korumasi bu host'u reddedip 421 dondurur. Bu yalnizca
+# sahte veri sunan, salt-okunur bir demo oldugu icin korumayi gevsetiyoruz.
+_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+
+mcp = FastMCP("minimagaza", host=MCP_HOST, port=MCP_PORT, transport_security=_security)
 
 
 # ---------------------------------------------------------------------------
