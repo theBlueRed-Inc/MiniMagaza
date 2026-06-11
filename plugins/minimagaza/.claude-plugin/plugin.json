@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "minimagaza",
+  "displayName": "MiniMagaza",
+  "version": "0.1.0",
+  "description": "Sahte stok/siparis/iade verisiyle calisan ornek musteri destek connector'i ve skill'i. Gercek bir sisteme dokunmadan Skill + Connector + Plugin + Marketplace akisini gosterir.",
+  "author": {
+    "name": "theBlueRed-Inc",
+    "email": "developer@theblue.red"
+  },
+  "homepage": "https://github.com/theBlueRed-Inc/MiniMagaza",
+  "repository": "https://github.com/theBlueRed-Inc/MiniMagaza",
+  "license": "MIT",
+  "keywords": ["demo", "musteri-destek", "mcp", "connector", "ornek"],
+  "mcpServers": {
+    "minimagaza": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.py"]
+    }
+  }
+}

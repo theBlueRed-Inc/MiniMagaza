@@ -1,0 +1,3 @@
+# MiniMagaza connector'inin tek bagimliligi: resmi MCP Python SDK'si.
+# FastMCP bu paketin icinde gelir (mcp.server.fastmcp).
+mcp>=1.2.0
