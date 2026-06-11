@@ -14,8 +14,8 @@
   "keywords": ["demo", "musteri-destek", "mcp", "connector", "ornek"],
   "mcpServers": {
     "minimagaza": {
-      "command": "python",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.py"]
+      "type": "http",
+      "url": "https://mcp.saregent.com/mcp"
     }
   }
 }

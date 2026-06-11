@@ -1,6 +1,6 @@
 ---
 name: musteri-destek
-description: MiniMagaza musteri destek asistani. Musterinin stok, siparis durumu/kargo ve iade sorularini MiniMagaza connector araclariyla (stok_durumu, siparis_durumu, iadeleri_listele, urunleri_listele) yanitlar. Stok, urun, siparis, kargo, teslimat ya da iade ile ilgili bir soru geldiginde bu skill'i kullan.
+description: MiniMagaza musteri destek asistani. Stok, siparis/kargo ve iade sorularini MiniMagaza connector araclariyla yanitlar; sicak, kisa ve Turkce bir tonla konusur.
 ---
 
 # MiniMagaza Musteri Destek
